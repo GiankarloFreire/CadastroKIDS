@@ -13,14 +13,23 @@
         <div class="header-container">
             <div class="logo-area">
                 <h1>
-                    <span> Espaço Kids</span>
+                    <span style="display: inline-flex; align-items: center; gap: 8px;">
+                        <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+                        Espaço Kids
+                    </span>
                     <span class="logo-badge">kidsDB v1.0</span>
                 </h1>
                 <p>Sistema Integrado de Controle de Frequência, Segurança e Emergência Infantil</p>
             </div>
             <div class="header-actions">
-                <button class="btn btn-laranja btn-sm" onclick="exportarDumpSQL()"> Exportar Dump SQL</button>
-                <button class="btn btn-outline-light btn-sm" onclick="resetarBancoDados()"> Restaurar Dados Iniciais</button>
+                <button class="btn btn-laranja btn-sm" onclick="exportarDumpSQL()">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                    Exportar Dump SQL
+                </button>
+                <button class="btn btn-outline-light btn-sm" onclick="resetarBancoDados()">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                    Restaurar Dados Iniciais
+                </button>
             </div>
         </div>
     </header>
@@ -28,11 +37,26 @@
     <!-- NAVEGAÇÃO POR ABAS -->
     <nav class="tabs">
         <div class="tabs-container">
-            <button class="tab-btn active" onclick="mudarAba('frequencia', this)"> Frequência & Emergência</button>
-            <button class="tab-btn" onclick="mudarAba('responsaveis', this)"> Responsáveis & Termos</button>
-            <button class="tab-btn" onclick="mudarAba('criancas', this)"> Crianças</button>
-            <button class="tab-btn" onclick="mudarAba('eventos', this)"> Eventos</button>
-            <button class="tab-btn" onclick="mudarAba('console', this)"> Console SQL (<span id="sql-count">0</span>)</button>
+            <button class="tab-btn active" onclick="mudarAba('frequencia', this)">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>
+                Frequência &amp; Emergência
+            </button>
+            <button class="tab-btn" onclick="mudarAba('responsaveis', this)">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                Responsáveis &amp; Termos
+            </button>
+            <button class="tab-btn" onclick="mudarAba('criancas', this)">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg>
+                Crianças
+            </button>
+            <button class="tab-btn" onclick="mudarAba('eventos', this)">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
+                Eventos
+            </button>
+            <button class="tab-btn" onclick="mudarAba('console', this)">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+                Console SQL (<span id="sql-count">0</span>)
+            </button>
         </div>
     </nav>
 
@@ -66,7 +90,10 @@
             <!-- CONSULTA 1: BUSCA RÁPIDA DE EMERGÊNCIA -->
             <div class="card card-emergencia">
                 <div class="card-header">
-                    <h2 class="card-title" style="color: var(--laranja-hover);"> Busca Rápida em Casos de Emergência (CONSULTA 1)</h2>
+                    <h2 class="card-title" style="color: var(--laranja-hover);">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                        Busca Rápida em Casos de Emergência (CONSULTA 1)
+                    </h2>
                     <span class="badge badge-laranja">Status = 'PRESENTE'</span>
                 </div>
                 <div class="form-row">
@@ -75,7 +102,10 @@
                         <input type="text" id="busca-emergencia" placeholder="Digite o nome ou código da pulseira..." oninput="executarBuscaEmergencia()">
                     </div>
                     <div class="form-group" style="margin-bottom:0; display:flex; align-items:flex-end;">
-                        <button class="btn btn-laranja" style="width:100%;" onclick="executarBuscaEmergencia(true)">🔍 Consultar Emergência SQL</button>
+                        <button class="btn btn-laranja" style="width:100%;" onclick="executarBuscaEmergencia(true)">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                            Consultar Emergência SQL
+                        </button>
                     </div>
                 </div>
                 <div id="resultado-emergencia" class="emergencia-resultado"></div>
@@ -85,7 +115,10 @@
                 <!-- FORMULÁRIO DE CHECK-IN -->
                 <div class="card">
                     <div class="card-header">
-                        <h2 class="card-title"> Realizar Check-in (Entrada)</h2>
+                        <h2 class="card-title">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></svg>
+                            Realizar Check-in (Entrada)
+                        </h2>
                         <span class="badge badge-azul">presenca_espaco_kids</span>
                     </div>
                     <form id="form-checkin" onsubmit="registrarCheckin(event)">
@@ -118,7 +151,10 @@
                 <!-- RESUMO DO EVENTO SELECIONADO -->
                 <div class="card">
                     <div class="card-header">
-                        <h2 class="card-title"> Filtro de Frequência por Evento</h2>
+                        <h2 class="card-title">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                            Filtro de Frequência por Evento
+                        </h2>
                         <span class="badge badge-azul">CONSULTA 2</span>
                     </div>
                     <div class="form-group">
@@ -137,7 +173,10 @@
             <!-- LISTA DE CRIANÇAS PRESENTES NO EVENTO -->
             <div class="card">
                 <div class="card-header">
-                    <h2 class="card-title"> Crianças Presentes no Evento</h2>
+                    <h2 class="card-title">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
+                        Crianças Presentes no Evento
+                    </h2>
                     <span class="badge badge-sucesso" id="badge-total-evento">0 presentes</span>
                 </div>
                 <div class="table-responsive">
@@ -165,7 +204,10 @@
         <section id="aba-responsaveis" class="tab-content">
             <div class="card">
                 <div class="card-header">
-                    <h2 class="card-title"> Cadastro de Responsável & Termo de Adesão</h2>
+                    <h2 class="card-title">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
+                        Cadastro de Responsável &amp; Termo de Adesão
+                    </h2>
                     <span class="badge badge-azul">1FN: Endereço Composto + E-mails Multivalorados</span>
                 </div>
                 <form id="form-responsavel" onsubmit="cadastrarResponsavel(event)">
@@ -269,7 +311,10 @@
             <!-- LISTAGEM DE RESPONSÁVEIS -->
             <div class="card">
                 <div class="card-header">
-                    <h2 class="card-title"> Responsáveis Cadastrados</h2>
+                    <h2 class="card-title">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        Responsáveis Cadastrados
+                    </h2>
                 </div>
                 <div class="table-responsive">
                     <table>
@@ -296,7 +341,10 @@
         <section id="aba-criancas" class="tab-content">
             <div class="card">
                 <div class="card-header">
-                    <h2 class="card-title"> Cadastro de Criança</h2>
+                    <h2 class="card-title">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
+                        Cadastro de Criança
+                    </h2>
                     <span class="badge badge-azul">Tabela: criancas</span>
                 </div>
                 <form id="form-crianca" onsubmit="cadastrarCrianca(event)">
@@ -348,7 +396,10 @@
 
             <div class="card">
                 <div class="card-header">
-                    <h2 class="card-title">📋 Crianças Cadastradas</h2>
+                    <h2 class="card-title">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>
+                        Crianças Cadastradas
+                    </h2>
                 </div>
                 <div class="table-responsive">
                     <table>
@@ -374,7 +425,10 @@
         <section id="aba-eventos" class="tab-content">
             <div class="card">
                 <div class="card-header">
-                    <h2 class="card-title"> Cadastro de Evento</h2>
+                    <h2 class="card-title">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M10 16h4"/><path d="M12 14v4"/></svg>
+                        Cadastro de Evento
+                    </h2>
                     <span class="badge badge-azul">Tabela: eventos</span>
                 </div>
                 <form id="form-evento" onsubmit="cadastrarEvento(event)">
@@ -402,7 +456,10 @@
 
             <div class="card">
                 <div class="card-header">
-                    <h2 class="card-title"> Eventos Cadastrados</h2>
+                    <h2 class="card-title">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>
+                        Eventos Cadastrados
+                    </h2>
                 </div>
                 <div class="table-responsive">
                     <table>
@@ -427,8 +484,14 @@
         <section id="aba-console" class="tab-content">
             <div class="card">
                 <div class="card-header">
-                    <h2 class="card-title"> Histórico de Comandos SQL Executados (kidsDB)</h2>
-                    <button class="btn btn-outline btn-sm" onclick="limparConsoleSQL()">Limpar Log</button>
+                    <h2 class="card-title">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+                        Histórico de Comandos SQL Executados (kidsDB)
+                    </h2>
+                    <button class="btn btn-outline btn-sm" onclick="limparConsoleSQL()">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                        Limpar Log
+                    </button>
                 </div>
                 <p style="font-size:0.88rem; color: var(--texto-suave); margin-bottom: 12px;">
                     Cada operação realizada na interface gera abaixo a respectiva instrução SQL compatível com o banco de dados <strong>kidsDB</strong> (MySQL).
@@ -441,7 +504,10 @@
     <!-- MODAL DE CHECK-OUT -->
     <div class="modal-backdrop" id="modal-checkout">
         <div class="modal-box">
-            <h3 style="color: var(--azul-primario); margin-bottom: 10px;"> Confirmar Check-out (Saída)</h3>
+            <h3 style="color: var(--azul-primario); margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                Confirmar Check-out (Saída)
+            </h3>
             <p id="checkout-info-crianca" style="font-size: 0.92rem; margin-bottom: 14px; background: var(--azul-claro); padding: 10px; border-radius: 6px;"></p>
             <input type="hidden" id="checkout-id-presenca">
             <div class="form-group">
