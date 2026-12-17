@@ -54,3 +54,128 @@ RESPONSÁVEL (Entrada/Saída) (1,N) ------ (1,1) PRESENCA_ESPACO_KIDS
 O responsável registra o check-in e autoriza/executa o check-out da criança.
 
 3.2. Gráfico do Diagrama Entidade-Relacionamento (Diagrama ER)
+
+
+Diagrama ER (Notação Peter Chen) do projeto kidsDB
+● Chave Primária (PK) ○ Atributo ▭ Entidade ◇ Relacionamento (min, max) Cardinalidade
+id_cidade
+cep
+alergias
+id_alergia
+nome_estado
+uf
+bairro
+id_cidade
+descricao
+uf
+nome_cidade
+logradouro
+(1,1)
+estados
+(1,1)
+Possui
+(0,n)
+cidades
+(1,1)
+Possui
+(0,n)
+ceps
+Classifica
+(0,n)
+(1,n)
+(0,n)
+observacao
+id_email
+id_crianca
+Possui
+criancas_alergias
+id_crianca (PK/FK)
+id_resp.
+email
+id_alergia (PK/FK)
+nome
+Localiza
+data_nascimento
+responsaveis_emails
+(0,n)
+Possui
+tipo_sanguineo
+(1,1)
+observacoes_medicas
+(1,1)
+shalom / ativo / criado_em
+(1,1)
+responsaveis
+(1,1)
+Vincula
+(1,n)
+criancas_
+(1,n)
+Pertence
+(1,1)
+criancas
+responsaveis_
+(0,n)
+Possui
+(1,1)
+responsaveis
+(1,1)
+Possui
+(0,n)
+telefones
+(1,1)
+(0,1)
+(1,1)
+nome
+is_principal
+(1,1)
+id_telefone / telefone / tipo
+cpf
+parentesco
+cep / numero / compl.
+id_responsavel (PK/FK)
+id_crianca (PK/FK)
+observacao
+(0,n)
+criado_em
+criancas_
+termos_adesao
+Assina
+id_responsavel
+necessidades
+id_crianca (PK/FK)
+id_necessidade (PK/FK)
+tipo_assinatura
+id_presenca
+(1,n)
+hash_assinatura_digital
+data_hora_entrada / saida
+termo_aceito / data_assinatura
+status / pulseira_identificacao
+Classifica
+ip_assinatura
+observacoes_turno
+id_termo
+Registra
+(0,n)
+(0,n)
+Frequenta
+(1,1)
+Entrada
+presenca_
+espaco_kids
+necessidades_
+id_necessidade
+Registra
+(0,n)
+especiais
+descricao
+Saída
+(0,n)
+Acontece
+(1,1)
+id_evento
+eventos
+nome_evento / local (150)
+data_inicio / data_fim
+status_evento / capacidade_maxima
