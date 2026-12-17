@@ -55,4 +55,5 @@ O responsável registra o check-in e autoriza/executa o check-out da criança.
 
 3.2. Gráfico do Diagrama Entidade-Relacionamento (Diagrama ER)
 
-https://www.figma.com/design/Ybe80lGvFO6fbybG2cD8ue/Sem-t%C3%ADtulo?node-id=2-2&m=dev&t=oOdf0mMKVFSg8vix-1
+<img width="1850" height="1180" alt="diagramaER" src="https://github.com/user-attachments/assets/0fc091c6-4233-4c40-987d-0025b9e9c50b" />
+
